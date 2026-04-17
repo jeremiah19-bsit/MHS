@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Mandaluyong High School - Library System</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+<style>
+* { margin:0; padding:0; box-sizing:border-box; font-family:'Poppins', sans-serif; }
+
+body {
+  display:flex;
+  min-height:100vh;
+  background:linear-gradient(135deg,#0B3C8A,#1f5ed6);
+}
+
+/* SIDEBAR */
+.sidebar {
+  position:fixed;
+  left:-230px;
+  top:0;
+  width:230px;
+  height:100vh;
+  background:rgba(255,255,255,0.95);
+  backdrop-filter:blur(10px);
+  color:#0B3C8A;
+  padding-top:30px;
+  box-shadow:4px 0 25px rgba(0,0,0,0.25);
+  transition:0.35s ease;
+  z-index:1000;
+  display:flex;
+  flex-direction:column;
+}
+
+.sidebar:hover,
+.menu-toggle:hover + .sidebar {
+  left:0;
+}
+
+.sidebar h2 {
+  text-align:center;
+  margin-bottom:25px;
+  font-weight:600;
+  color:#0B3C8A;
+}
+
+/* Menu Buttons */
+.menu-item {
+  padding:14px 25px;
+  cursor:pointer;
+  transition:0.25s;
+  border-left:4px solid transparent;
+  color:#0B3C8A;
+  font-weight:500;
+  text-align:left;
+  text-decoration:none;
+  display:block;
+}
+
+.menu-item:hover {
+  background:rgba(11,60,138,0.08);
+  border-left:4px solid #0B3C8A;
+}
+
+/* LOGOUT BUTTON */
+.logout-btn {
+  margin-top:auto;
+  margin:20px;
+  padding:12px;
+  text-align:center;
+  background:rgba(11,60,138,0.08);
+  color:#0B3C8A;
+  font-weight:600;
+  border-radius:10px;
+  text-decoration:none;
+  transition:0.25s;
+  border:1px solid rgba(11,60,138,0.15);
+}
+
+.logout-btn:hover {
+  background:#0B3C8A;
+  color:#fff;
+}
+
+/* HAMBURGER ICON */
+.menu-toggle {
+  position:fixed;
+  top:20px;
+  left:0;
+  width:48px;
+  height:48px;
+  background:rgba(255,210,63,0.95);
+  backdrop-filter:blur(6px);
+  color:#0B3C8A;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:0 12px 12px 0;
+  cursor:pointer;
+  box-shadow:0 8px 20px rgba(0,0,0,0.25);
+  z-index:1100;
+}
+
+.menu-toggle:hover {
+  background:#FFD23F;
+}
+
+/* MAIN */
+.main {
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  width:100%;
+}
+
+/* HEADER */
+.header {
+  background:linear-gradient(90deg,#FFD23F,#ffe27a);
+  color:#0B3C8A;
+  text-align:center;
+  font-size:26px;
+  font-weight:700;
+  padding:20px;
+  letter-spacing:1px;
+  box-shadow:0 4px 10px rgba(0,0,0,0.25);
+}
+
+/* SUBHEADER */
+.subheader {
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:18px 25px;
+  background:rgba(255,255,255,0.95);
+  backdrop-filter:blur(10px);
+  border-bottom:2px solid rgba(255,210,63,0.6);
+}
+
+.dashboard-title {
+  font-size:28px;
+  font-weight:700;
+  color:#0B3C8A;
+}
+
+.welcome {
+  font-size:16px;
+  color:#333;
+  font-weight:500;
+}
+
+/* TABLE CARD */
+.table-wrapper {
+  padding:25px;
+}
+
+.table-card {
+  background:#ffffff;
+  border-radius:18px;
+  box-shadow:0 12px 35px rgba(0,0,0,0.25);
+  overflow:hidden;
+}
+
+.table-header {
+  padding:18px 25px;
+  background:linear-gradient(90deg,#0B3C8A,#2a6df0);
+  color:#fff;
+  font-weight:600;
+  letter-spacing:0.5px;
+}
+
+.table-container {
+  overflow-x:auto;
+}
+
+ table {
+  width:100%;
+  border-collapse:collapse;
+}
+
+th {
+  background:#f7f9fc;
+  color:#0B3C8A;
+  font-weight:600;
+  padding:14px;
+  border-bottom:1px solid #e6ecf5;
+  border-right:1px solid #f0f4fa;
+  font-size:14px;
+}
+
+ td {
+  padding:14px;
+  border-bottom:1px solid #f1f5fb;
+  border-right:1px solid #f6f8fc;
+  font-size:14px;
+  color:#333;
+}
+
+ tbody tr:hover {
+  background:#f9fbff;
+}
+
+@media (max-width:900px) {
+  .dashboard-title { font-size:22px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="menu-toggle">
+  <i class="fa-solid fa-bars"></i>
+</div>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+  <h2>MENU</h2>
+  <a href="Dashboard.html" class="menu-item">Admin-dashboard</a>
+  <a href="Borrowed and Return.html" class="menu-item">Borrowed and Return</a>
+  <a href="Inventory.html" class="menu-item">Inventory</a>
+  <a href="Student Registration.html" class="menu-item">Student Registration</a>
+  <a href="Student Profile.html" class="menu-item">Student Profile</a>
+  <a href="Report Page.html" class="menu-item">Report Page</a>
+
+  <!-- LOGOUT -->
+  <a href="#" class="logout-btn" id="logoutBtn">
+    <i class="fa-solid fa-right-from-bracket"></i> Log Out
+  </a>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+  <div class="header">MANDALUYONG HIGH SCHOOL - LIBRARY SYSTEM</div>
+
+  <div class="subheader">
+    <div></div>
+    <div class="dashboard-title">DASHBOARD</div>
+    <div class="welcome">""</div>
+  </div>
+
+  <div class="table-wrapper">
+    <div class="table-card">
+      <div class="table-header">Library Records</div>
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Student ID</th>
+              <th>Student Name</th>
+              <th>Grade and Section</th>
+              <th>Book ID</th>
+              <th>Book</th>
+              <th>Time-in</th>
+              <th>Time-Out</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// Logout confirmation
+document.getElementById('logoutBtn').addEventListener('click', function(e){
+    e.preventDefault();
+    if(confirm("Are you sure you want to log out?")){
+        window.location.href = "index.html";
+    }
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Mandaluyong High School - Library System</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet"/>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+display:flex;
+min-height:100vh;
+background:linear-gradient(135deg,#0B3C8A,#1f5ed6);
+}
+
+/* SIDEBAR */
+
+.sidebar{
+position:fixed;
+left:-230px;
+top:0;
+width:230px;
+height:100vh;
+background:rgba(255,255,255,0.95);
+backdrop-filter:blur(10px);
+padding-top:30px;
+box-shadow:4px 0 25px rgba(0,0,0,0.25);
+transition:.35s;
+display:flex;
+flex-direction:column;
+}
+
+.sidebar:hover,
+.menu-toggle:hover + .sidebar{
+left:0;
+}
+
+.sidebar h2{
+text-align:center;
+margin-bottom:25px;
+color:#0B3C8A;
+}
+
+.menu-item{
+padding:14px 25px;
+cursor:pointer;
+border-left:4px solid transparent;
+color:#0B3C8A;
+text-decoration:none;
+display:block;
+}
+
+.menu-item:hover{
+background:rgba(11,60,138,0.08);
+border-left:4px solid #0B3C8A;
+}
+
+.logout-btn{
+margin-top:auto;
+margin:20px;
+padding:12px;
+text-align:center;
+background:rgba(11,60,138,0.08);
+color:#0B3C8A;
+font-weight:600;
+border-radius:10px;
+text-decoration:none;
+}
+
+.logout-btn:hover{
+background:#0B3C8A;
+color:#fff;
+}
+
+/* MENU BUTTON */
+
+.menu-toggle{
+position:fixed;
+top:20px;
+left:0;
+width:48px;
+height:48px;
+background:#FFD23F;
+display:flex;
+align-items:center;
+justify-content:center;
+border-radius:0 12px 12px 0;
+cursor:pointer;
+z-index:1100;
+}
+
+/* MAIN */
+
+.main{
+flex:1;
+display:flex;
+flex-direction:column;
+}
+
+/* HEADER */
+
+.header{
+background:linear-gradient(90deg,#FFD23F,#ffe27a);
+color:#0B3C8A;
+text-align:center;
+font-size:26px;
+font-weight:700;
+padding:20px;
+}
+
+/* SUBHEADER */
+
+.subheader{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:18px 25px;
+background:rgba(255,255,255,0.95);
+border-bottom:2px solid rgba(255,210,63,0.6);
+}
+
+.dashboard-title{
+font-size:28px;
+font-weight:700;
+color:#0B3C8A;
+}
+
+.welcome{
+font-size:16px;
+}
+
+/* TABLE */
+
+.table-wrapper{
+padding:25px;
+}
+
+.table-card{
+background:#fff;
+border-radius:18px;
+box-shadow:0 12px 35px rgba(0,0,0,0.25);
+overflow:hidden;
+}
+
+.table-header{
+padding:18px 25px;
+background:linear-gradient(90deg,#0B3C8A,#2a6df0);
+color:#fff;
+font-weight:600;
+display:flex;
+justify-content:space-between;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+}
+
+th{
+background:#f7f9fc;
+color:#0B3C8A;
+padding:14px;
+border-bottom:1px solid #e6ecf5;
+}
+
+td{
+padding:14px;
+border-bottom:1px solid #f1f5fb;
+color:#333;
+}
+
+tbody tr:hover{
+background:#f9fbff;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- MENU BUTTON -->
+<div class="menu-toggle">
+<i class="fa-solid fa-bars"></i>
+</div>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+
+<h2>MENU</h2>
+
+<a href="Dashboard.html" class="menu-item">Admin Dashboard</a>
+<a href="Borrowed and Return.html" class="menu-item">Borrowed and Return</a>
+<a href="Inventory.html" class="menu-item">Inventory</a>
+<a href="Student Registration.html" class="menu-item">Student Registration</a>
+<a href="Student Profile.html" class="menu-item">Student Profile</a>
+<a href="Report Page.html" class="menu-item">Report Page</a>
+
+<a href="index.html" class="logout-btn">
+<i class="fa-solid fa-right-from-bracket"></i> Log Out
+</a>
+
+</div>
+
+<!-- MAIN -->
+
+<div class="main">
+
+<div class="header">
+MANDALUYONG HIGH SCHOOL - LIBRARY SYSTEM
+</div>
+
+<div class="subheader">
+
+<div></div>
+
+<div class="dashboard-title">
+STUDENT PROFILE
+</div>
+
+<div class="welcome">
+Search 🔍
+</div>
+
+</div>
+
+<div class="table-wrapper">
+
+<div class="table-card">
+
+<div class="table-header">
+
+<span>STUDENT PROFILE</span>
+
+<div>
+<select style="font-weight:600;color:#0B3C8A;">
+<option disabled selected>Options</option>
+<option>Add</option>
+<option>Edit</option>
+<option>Delete</option>
+</select>
+</div>
+
+</div>
+
+<div class="table-container">
+
+<table>
+
+<thead>
+
+<tr>
+<th>Student ID</th>
+<th>Name</th>
+<th>Grade and Section</th>
+<th>Email</th>
+<th>LRN</th>
+</tr>
+
+</thead>
+
+<tbody>
+
+<tr><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td></tr>
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</body>
+</html>
